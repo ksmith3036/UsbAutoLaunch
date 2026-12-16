@@ -17,8 +17,21 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        create("usbautolaunch") {
+            storeFile = rootProject.file("usbautolaunch.jks")
+            storePassword = "Password123"
+            keyAlias = "key0"
+            keyPassword = "Password123"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("usbautolaunch")
+        }
         release {
+            signingConfig = signingConfigs.getByName("usbautolaunch")
             optimization {
                 enable = false
             }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">USB Demo</string>
+
+    <!-- Main screen -->
+    <string name="title_usb_demo">USB Demo</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="setting_launch_on_attach">Open app when USB device is connected</string>
+    <string name="setting_launch_on_attach_hint">The background service always starts when the demo device (VID 0x0CF2, PID 0x6225) is plugged in. Turn this on to also open this screen.</string>
+    <string name="service_status">Service: %1$s</string>
+    <string name="service_running">running</string>
+    <string name="service_stopped">stopped</string>
+    <string name="action_stop_service">Stop service</string>
+    <string name="devices_header">Connected USB devices (%1$d)</string>
+    <string name="device_unknown">Unknown device</string>
+    <string name="device_unknown_manufacturer">Unknown manufacturer</string>
+    <string name="device_ids">VID 0x%1$04X · PID 0x%2$04X</string>
+    <string name="device_permission_granted">Permission granted</string>
+    <string name="device_permission_missing">No permission</string>
+    <string name="chip_demo_device">Demo device</string>
+    <string name="empty_title">No USB devices connected</string>
+    <string name="empty_hint">Needs a USB host (OTG) capable phone</string>
+
+    <!-- Service notification -->
+    <string name="channel_name">USB service</string>
+    <string name="channel_description">Shown while the app holds a USB device</string>
+    <string name="notification_title">USB device connected</string>
+    <string name="notification_text">VID 0x%1$04X  PID 0x%2$04X</string>
+    <string name="notification_action_stop">Stop</string>
+</resources>

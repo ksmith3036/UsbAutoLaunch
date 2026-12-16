@@ -46,7 +46,8 @@
         board-type="BOARD_PRIMARY"
         product-id="1160"
         product-id-hex="488"
-        vendor-id="11160"/> //Gen 1 Hubs 
+        vendor-id="11160"/> 
+	<!-- Gen 1 Hubs -->
     <usb-device
         board-type="BOARD_PAN"
         product-id="59171"
@@ -86,7 +87,8 @@
         board-type="BOARD_PRIMARY"
         product-id="59161"
         product-id-hex="E719"
-        vendor-id="11160"/> //Gen 2x Hubs 
+        vendor-id="11160"/> 
+ <!-- Gen 2x Hubs -->
     <usb-device
         board-type="BOARD_PAN"
         product-id="59184"

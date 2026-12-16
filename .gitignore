@@ -9,3 +9,5 @@ local.properties
 .externalNativeBuild
 .cxx
 .kotlin
+/app/debug
+/app/release

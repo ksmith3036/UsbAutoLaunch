@@ -28,7 +28,7 @@ device (VID `0x0CF2`, PID `0x6225`) is plugged into a USB host (OTG) capable pho
 
 | File | Role |
 |---|---|
-| `UsbAttachActivity.kt` | Target of the `USB_DEVICE_ATTACHED` intent filter. Translucent theme, `excludeFromRecents`, `noHistory`, `taskAffinity=""`, `singleInstance`: it never shows UI and never appears in Recents. Starting the foreground service from `onCreate()` is allowed on Android 12+ because the activity is in the foreground at that moment. |
+| `UsbAttachActivity.kt` | Target of the `USB_DEVICE_ATTACHED` intent filter. Translucent theme, `excludeFromRecents`, `noHistory`, `taskAffinity=""`, `singleTask`: it never shows its own UI and never appears in Recents. If the app may not post notifications yet (Android 13+), it first asks for that permission and waits for the answer before starting the service. Starting the foreground service from `onCreate()` is allowed on Android 12+ because the activity is in the foreground at that moment. |
 | `UsbService.kt` | Foreground service of type `connectedDevice`. Creates a low-importance notification channel, calls `ServiceCompat.startForeground` right away (catching `SecurityException` / `ForegroundServiceStartNotAllowedException` and stopping cleanly), holds the device connection, and listens for detach. Exposes `UsbService.running: StateFlow<Boolean>` for the UI. |
 | `AppSettings.kt` | SharedPreferences (`usb_demo_settings`) wrapper for `launch_main_on_attach`, plus a `callbackFlow` so Compose updates live. |
 | `UsbDeviceInfo.kt` | UI model and `UsbDevice.toInfo()` mapping. `manufacturerName` / `productName` are wrapped in `runCatching`, because they throw without permission on API 29+. |

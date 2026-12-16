@@ -27,12 +27,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Invisible USB trampoline: started by the system when the filtered device is attached -->
+        <!-- Invisible USB trampoline: started by the system when the filtered device is attached.
+             singleTask (not singleInstance), so the notification permission dialog can open in
+             the same task and return its result. -->
         <activity
             android:name=".UsbAttachActivity"
             android:exported="true"
             android:excludeFromRecents="true"
-            android:launchMode="singleInstance"
+            android:launchMode="singleTask"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
